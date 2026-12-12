@@ -1,0 +1,111 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebLabsV06_Lab2</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="~/lib/font-awesome/css/all.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/WebLabsV06_Lab2.styles.css" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                WebLabsV06
+            </a>
+
+            <div class="navbar-nav">
+                <a class="nav-item nav-link active"
+                   asp-controller="Home" asp-action="Index">Лб 2</a>
+
+                <a class="nav-item nav-link"
+                   asp-controller="Product" asp-action="Index">Каталог</a>
+
+                <a class="nav-item nav-link"
+                   asp-area="Admin" asp-page="/Index">Администрирование</a>
+            </div>
+
+            
+            <a asp-controller="Cart" asp-action="Index"
+               class="navbar-text ms-auto">
+                00,0 руб
+                <i class="fas fa-shopping-cart nav-color"></i>
+                (0)
+            </a>
+
+            <div class="dropdown ms-4 nav-color">
+
+                <div class="dropdown-toggle"
+                     id="dropdownMenuButton"
+                     data-bs-toggle="dropdown"
+                     aria-haspopup="true"
+                     aria-expanded="false">
+
+                    <img src="~/Images/avatar.png"
+                         width="30" alt="User" class="rounded" />
+                </div>
+
+                <div class="dropdown-menu"
+                     aria-labelledby="dropdownMenuButton">
+
+                    <div class="dropdown-item-text">
+                        <img src="~/Images/avatar.png"
+                             width="50" alt="User" class="rounded" />
+                        user@mail.ru
+                    </div>
+
+                    <div class="dropdown-divider"></div>
+
+                    <a class="dropdown-item"
+                       asp-controller="Product"
+                       asp-action="UserProducts">Мои товары</a>
+
+                    <a class="dropdown-item"
+                       asp-area="Identity"
+                       asp-page="/Account/Logout">Log off</a>
+                </div>
+            </div>
+            
+
+        </nav>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="fixed-bottom">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col text-center">
+                    <a href="#" class="nav-color">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+
+                    <a href="#" class="nav-color">
+                        <i class="fab fa-vk"></i>
+                    </a>
+
+                    <a href="#" class="nav-color">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
