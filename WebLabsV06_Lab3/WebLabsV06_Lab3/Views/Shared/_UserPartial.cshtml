@@ -1,0 +1,56 @@
+﻿
+@using Microsoft.AspNetCore.Identity
+@using WebLabsV06_Lab3.DAL.Entities
+@inject SignInManager<ApplicationUser> signInManager
+
+@if (signInManager.IsSignedIn(User))
+{
+    @await Component.InvokeAsync("Cart")
+
+    <div class="dropdown ms-4 nav-color">
+        <div class="dropdown-toggle"
+             id="dropdownMenuButton"
+             data-bs-toggle="dropdown"
+             aria-haspopup="true"
+             aria-expanded="false">
+            <img src="~/Images/avatar.png"
+                 width="30" alt="User" class="rounded" />
+        </div>
+
+        <div class="dropdown-menu"
+             aria-labelledby="dropdownMenuButton">
+            <div class="dropdown-item-text">
+                <img src="~/Images/avatar.png"
+                     width="50" alt="User" class="rounded" />
+                <strong>@User.Identity?.Name</strong>
+            </div>
+
+            <div class="dropdown-divider"></div>
+
+            <a class="dropdown-item"
+               asp-controller="Product"
+               asp-action="UserProducts">Мои товары</a>
+
+            <form asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@ViewContext.HttpContext.Request.Path"
+                  method="post">
+                <button type="submit" class="dropdown-item">
+                    Выйти
+                </button>
+            </form>
+        </div>
+    </div>
+}
+else
+{
+    <div class="d-flex align-items-center ms-4">
+        <a class="nav-link text-white"
+           asp-area="Identity"
+           asp-page="/Account/Login">Войти</a>
+
+        <a class="nav-link text-white"
+           asp-area="Identity"
+           asp-page="/Account/Register">Регистрация</a>
+    </div>
+}
